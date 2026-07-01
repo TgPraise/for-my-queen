@@ -7,11 +7,11 @@ const LETTER_FONT = "'Dancing Script', cursive";
 const paragraphs = [
   {
     type: "body",
-    text: "We had an epic love story.",
+    text: "We have an epic love story.",
   },
   {
     type: "body",
-    text: "You know, I kinda hoped you'd be the one doing my send-off for school. Never imagined we'd be 500 miles apart in 4 months...",
+    text: "You know, I kinda hoped you'd be the one doing my send-off for school. Never imagined we'd be 3000 miles apart in 4 months...",
   },
   {
     type: "body",
@@ -22,7 +22,7 @@ const paragraphs = [
   },
   {
     type: "body",
-    text: "I'm not a mathematician, but I do know this —",
+    text: "I'm not a mathematician, but I do know this ",
   },
   {
     type: "indent",
