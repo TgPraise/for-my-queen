@@ -18,6 +18,7 @@ import MemoryWall from "./sections/MemoryWall/MemoryWall";
 import ReunionClock from "./sections/ReunionClock/ReunionClock";
 import CustomCursor from "./components/CustomCursor";
 import Constellation from "./sections/Constellation/Constellation";
+import OurWorld from "./sections/OurWorld/OurWorld";
 
 export default function App() {
 
@@ -46,6 +47,7 @@ export default function App() {
           <HotelStory />
           <TextingRealization />
           <WeddingMemory />
+          <OurWorld />
           <ComfortRoom />
           <Apartment />
           <MemoryVault />
