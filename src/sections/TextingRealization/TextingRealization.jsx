@@ -63,11 +63,11 @@ export default function TextingRealization() {
             The Moment<br /><span style={{ color: "#c084fc" }}>I Knew.</span>
           </h2>
           <div className="mt-10 space-y-6 text-white/65 text-lg leading-relaxed">
-            <p>"We had a misunderstanding."</p>
-            <p>"You went home… but you just wouldn't let me be."</p>
-            <p>"You kept texting."</p>
-            <p>"And every single time my phone lit up… I checked immediately."</p>
-            <p>"I kept pretending I didn't care."</p>
+            <p>I know you never liked the space i gave when I'm upset</p>
+            <p>And a regular girl would have actually not bored, but you...</p>
+            <p>You're not regular. And I think that's obvious.</p>
+            <p>No matter what the problem was you'd keep coming back, You'd not go away, you're not tired of calling...</p>
+            <p>I found out you were different and thats what made you special.</p>
             <p style={{
               fontFamily: "Playfair Display, serif",
               fontSize: "clamp(1.6rem, 3vw, 2.3rem)",

@@ -161,12 +161,14 @@ export default function WeddingMemory() {
             className="backdrop-blur-3xl bg-white/5 border border-white/10 rounded-[3rem] p-12 shadow-[0_0_80px_rgba(255,200,100,0.06)]"
           >
             <div className="space-y-8 text-white/80 text-lg md:text-xl leading-relaxed">
-              <p>"That was the first wedding you had ever attended."</p>
-              <p>"And honestly… seeing the excitement on your face made the entire day feel different."</p>
-              <p>"You looked so happy. So present. So beautiful."</p>
-              <p>"Then afterwards… we went for ice cream, played games, and somehow made an already beautiful day even better."</p>
+              <p>Do you remember my first reaction when i saw you in that dress?</p>
+              <p>I'll explain the feeling for.... for a moment everywhere went silent and I forgot for a slight sec that I was on the road with a friend 
+                and i came down and hold you hands, looking at an eligant of bueaty and i was like "wow".
+              </p>
+              <p>It happened so fast but i don't think I'm every forgetting that day </p>
+              <p>Keeping track of all your emotions that days was so easy from the moment you got there, lunch , the wedding event, tropical, the journey back. If i could go back I'll do it just the same.</p>
               <p className="text-yellow-100 font-display text-3xl md:text-4xl leading-tight pt-4">
-                "Some memories don't fade. They quietly become part of you."
+                Some memories don't fade. They quietly become part of you.
               </p>
             </div>
           </motion.div>

@@ -3,10 +3,10 @@ import { Sparkles, Crown } from "lucide-react";
 import profile from "../../Mimi-alubm/dp.jpg";
 
 const compliments = [
-  "You walked into chaos and somehow became peace.",
-  "You looked at me like I was worth loving.",
-  "You are softness wrapped in royalty.",
-  "You became my favorite emotional habit.",
+  "A recep of the first wedding you attended.",
+  "A memory vault of our shared moments.",
+  "A pre-recorded voice clip made for stormy nights.",
+  "A collection of our favorite songs.",
 ];
 
 export default function HerMajesty() {
@@ -50,9 +50,9 @@ export default function HerMajesty() {
             Built<br /><span style={{ color: "#c084fc" }}>For Mama.</span>
           </h2>
           <p className="mt-8 text-white/55 text-lg leading-relaxed max-w-md">
-            Some people enter your life loudly.
+            If we're gonna be apart this long, we'll need to house our memories
             <br /><br />
-            You entered mine softly… and somehow changed everything.
+            This are a few content of your emotional paradise amongst many others.
           </p>
 
           <div className="mt-12 space-y-4">
