@@ -3,7 +3,7 @@ import { Heart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const START    = new Date("2026-02-14T00:00:00");
-const REUNION  = new Date("2026-12-15T00:00:00");
+const REUNION  = new Date("2027-01-31T00:00:00");
 
 function getElapsed() {
   const diff = Math.max(0, Date.now() - START.getTime());

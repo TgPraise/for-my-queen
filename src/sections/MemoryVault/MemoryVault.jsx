@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, Mail, Heart, Smartphone, Sparkles, Star, X, Download, ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import { Mic, Mail, Heart, Smartphone, Sparkles, Star, X, Download, ChevronLeft, ChevronRight, Lock, Unlock } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
+import BirthdayLetter from "./BirthdayLetter";
 
 // ── Screenshot imports from src/mimi-folder/ ──
 // Rename your 10 screenshots to 1.jpg – 10.jpg inside src/mimi-folder/
@@ -19,8 +20,18 @@ const SCREENSHOTS = [_ss1,_ss2,_ss3,_ss4,_ss5,_ss6,_ss7,_ss8,_ss9,_ss10];
 
 // ── Birthday: December 1 ──
 function isBirthday() {
+  // Dev only: open http://localhost:5173/?birthdayTest=1 to preview the letter
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get("birthdayTest") === "1") return true;
   const now = new Date();
   return now.getMonth() === 11 && now.getDate() === 1;
+}
+function useIsBirthday() {
+  const [yes, setYes] = useState(isBirthday);
+  useEffect(() => {
+    const id = setInterval(() => setYes(isBirthday()), 30000);
+    return () => clearInterval(id);
+  }, []);
+  return yes;
 }
 function getCountdown() {
   const now = new Date();
@@ -359,6 +370,9 @@ function BirthdayNotif({ onClose }) {
 
 // ══════════════════════════════════════════
 export default function MemoryVault() {
+  // Hooks must live inside the component (this was at module level before, which crashes)
+  const birthday = useIsBirthday();
+
   const [screenshotsOpen, setScreenshotsOpen] = useState(false);
   const [birthdayNotif, setBirthdayNotif]     = useState(false);
   const [birthdayOpen, setBirthdayOpen]       = useState(false);
@@ -377,6 +391,7 @@ export default function MemoryVault() {
 
   function handleSurprise() {
     if (isBirthday()) {
+      setBirthdayNotif(false);
       setBirthdayOpen(true);
     } else {
       setBirthdayNotif(true);
@@ -456,28 +471,60 @@ export default function MemoryVault() {
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.5 }}
           onClick={handleSurprise}
+          role="button"
+          tabIndex={0}
+          aria-label={birthday ? "Open your birthday letter" : "A little surprise, unlocks on your birthday"}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleSurprise();
+            }
+          }}
           whileHover={{ y: -4, transition: { duration: 0.25 } }}
           style={{
             position: "relative", borderRadius: "2rem", overflow: "hidden",
             padding: "2.5rem 3rem", cursor: "pointer",
             background: "linear-gradient(135deg, rgba(251,191,36,0.08) 0%, rgba(251,146,60,0.06) 50%, rgba(10,7,25,0.85) 100%)",
-            border: "1px solid rgba(251,191,36,0.15)",
-            boxShadow: "0 8px 40px rgba(0,0,0,0.4)",
+            border: birthday
+              ? "1px solid rgba(251,191,36,0.45)"
+              : "1px solid rgba(251,191,36,0.15)",
+            boxShadow: birthday
+              ? "0 8px 50px rgba(251,191,36,0.16), 0 0 0 1px rgba(251,191,36,0.06)"
+              : "0 8px 40px rgba(0,0,0,0.4)",
             display: "flex", alignItems: "center", gap: "3rem",
+            transition: "border-color 0.6s ease, box-shadow 0.6s ease",
           }}
         >
-          {/* Ambient glow */}
-          <div style={{
-            position: "absolute", top: "-40%", left: "10%",
-            width: "300px", height: "300px", borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%)",
-            pointerEvents: "none",
-          }} />
-
-          {/* Lock icon */}
+          {/* Ambient glow: slowly breathes once it's unlocked */}
           <motion.div
-            animate={{ rotate: [0, -8, 8, -5, 5, 0] }}
-            transition={{ duration: 3, repeat: Infinity, repeatDelay: 4 }}
+            animate={birthday ? { opacity: [0.6, 1, 0.6], scale: [1, 1.12, 1] } : { opacity: 1, scale: 1 }}
+            transition={birthday ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 }}
+            style={{
+              position: "absolute", top: "-40%", left: "10%",
+              width: "300px", height: "300px", borderRadius: "50%",
+              background: birthday
+                ? "radial-gradient(circle, rgba(251,191,36,0.16) 0%, transparent 70%)"
+                : "radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Lock icon: shakes while locked, gently glows when unlocked */}
+          <motion.div
+            animate={
+              birthday
+                ? { rotate: 0, boxShadow: [
+                    "0 0 0px rgba(251,191,36,0)",
+                    "0 0 28px rgba(251,191,36,0.35)",
+                    "0 0 0px rgba(251,191,36,0)",
+                  ] }
+                : { rotate: [0, -8, 8, -5, 5, 0] }
+            }
+            transition={
+              birthday
+                ? { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 3, repeat: Infinity, repeatDelay: 4 }
+            }
             style={{
               flexShrink: 0, width: "72px", height: "72px", borderRadius: "20px",
               background: "linear-gradient(135deg, rgba(251,191,36,0.2), rgba(251,146,60,0.12))",
@@ -485,7 +532,9 @@ export default function MemoryVault() {
               display: "flex", alignItems: "center", justifyContent: "center",
             }}
           >
-            <Lock size={30} strokeWidth={1.4} style={{ color: "rgba(251,191,36,0.9)" }} />
+            {birthday
+              ? <Unlock size={30} strokeWidth={1.4} style={{ color: "rgba(251,191,36,0.95)" }} />
+              : <Lock   size={30} strokeWidth={1.4} style={{ color: "rgba(251,191,36,0.9)" }} />}
           </motion.div>
 
           <div className="flex-1">
@@ -501,18 +550,21 @@ export default function MemoryVault() {
               </motion.div>
             </div>
             <p style={{ fontFamily: "Inter, sans-serif", fontSize: "0.85rem",
-              color: "rgba(255,255,255,0.38)", lineHeight: 1.65 }}>
-              Something special waits for you — but only on your birthday.
-              Come back on December 1st, Mimi.
+              color: birthday ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.38)",
+              lineHeight: 1.65, transition: "color 0.6s ease" }}>
+              {birthday
+                ? "It’s today, Mimi. Open it whenever you’re ready."
+                : "Something special waits for you — but only on your birthday. Come back on December 1st, Mimi."}
             </p>
           </div>
 
           <div style={{
             flexShrink: 0, fontFamily: "Inter, sans-serif", fontSize: "0.7rem",
             letterSpacing: "0.15em", textTransform: "uppercase",
-            color: "rgba(251,191,36,0.5)",
+            color: birthday ? "rgba(251,191,36,0.9)" : "rgba(251,191,36,0.5)",
+            transition: "color 0.6s ease",
           }}>
-            Dec 1 →
+            {birthday ? "Open →" : "Dec 1 →"}
           </div>
         </motion.div>
 
@@ -534,6 +586,10 @@ export default function MemoryVault() {
 
       <AnimatePresence>
         {birthdayNotif && <BirthdayNotif onClose={() => setBirthdayNotif(false)} />}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {birthdayOpen && <BirthdayLetter onClose={() => setBirthdayOpen(false)} />}
       </AnimatePresence>
     </section>
   );
